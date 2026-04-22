@@ -22,7 +22,6 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked; OnlyBelowVersion: 6.1; Check: not IsAdminInstallMode
 
 [Files]
 Source: "dist\MIT807_SearchVisualizer.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -31,7 +30,6 @@ Source: "dist\MIT807_SearchVisualizer.exe"; DestDir: "{app}"; Flags: ignoreversi
 Name: "{group}\MIT807 Search Visualizer"; Filename: "{app}\MIT807_SearchVisualizer.exe"
 Name: "{group}\{cm:UninstallProgram,MIT807 Search Visualizer}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\MIT807 Search Visualizer"; Filename: "{app}\MIT807_SearchVisualizer.exe"; Tasks: desktopicon
-Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\MIT807 Search Visualizer"; Filename: "{app}\MIT807_SearchVisualizer.exe"; Tasks: quicklaunchicon
 
 [Run]
 Filename: "{app}\MIT807_SearchVisualizer.exe"; Description: "{cm:LaunchProgram,MIT807 Search Visualizer}"; Flags: nowait postinstall skipifsilent

@@ -1,0 +1,3 @@
+([('MIT807_SearchVisualizer',
+   '/Users/olaoluwa.idowu/Documents/personal/algo/dist/MIT807_SearchVisualizer',
+   'EXECUTABLE')],)
