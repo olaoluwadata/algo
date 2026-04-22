@@ -1,0 +1,79 @@
+name: Build Windows Executable
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:   # allows manual trigger from the GitHub UI
+
+jobs:
+  build:
+    name: Build .exe + Installer on Windows
+    runs-on: windows-latest
+
+    steps:
+      # ── 1. Checkout source ──────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Set up Python ────────────────────────────────────────────────────
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      # ── 3. Install dependencies ─────────────────────────────────────────────
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # ── 4. Build executable with PyInstaller ─────────────────────────────────
+      - name: Build with PyInstaller
+        run: |
+          pyinstaller `
+            --onefile `
+            --windowed `
+            --name "MIT807_SearchVisualizer" `
+            --add-data "search_algorithms.py;." `
+            app.py
+
+      # ── 5. Verify the PyInstaller output ────────────────────────────────────
+      - name: Verify build output
+        run: |
+          if (!(Test-Path "dist\MIT807_SearchVisualizer.exe")) {
+            Write-Error "Build failed: executable not found"
+            exit 1
+          }
+          Write-Output "PyInstaller build succeeded."
+
+      # ── 6. Install Inno Setup ───────────────────────────────────────────────
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      # ── 7. Compile the installer ────────────────────────────────────────────
+      - name: Build installer with Inno Setup
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+          if (!(Test-Path "installer_output\MIT807_SearchVisualizer_Setup.exe")) {
+            Write-Error "Inno Setup build failed: installer not found"
+            exit 1
+          }
+          Write-Output "Inno Setup build succeeded."
+
+      # ── 8. Upload portable .exe artifact ────────────────────────────────────
+      - name: Upload portable executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: MIT807_SearchVisualizer_Portable
+          path: dist/MIT807_SearchVisualizer.exe
+          retention-days: 30
+
+      # ── 9. Upload installer artifact ────────────────────────────────────────
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: MIT807_SearchVisualizer_Installer
+          path: installer_output/MIT807_SearchVisualizer_Setup.exe
+          retention-days: 30
+
