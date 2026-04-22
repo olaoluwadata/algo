@@ -96,7 +96,7 @@ class SearchVisualizerApp:
 
         tk.Label(
             header,
-            text="GROUP 10",
+            text="GROUP 1",
             bg=BG_PANEL, fg=ACCENT,
             font=FONTS["heading"],
         ).pack(side="right", padx=24)
@@ -473,7 +473,7 @@ class SearchVisualizerApp:
             bg=BG_PANEL, fg=TEXT_LIGHT, font=FONTS["title"],
         ).pack(side="left", padx=20)
         tk.Label(
-            hdr, text="GROUP 10",
+            hdr, text="GROUP 1",
             bg=BG_PANEL, fg=ACCENT, font=FONTS["heading"],
         ).pack(side="right", padx=20)
 

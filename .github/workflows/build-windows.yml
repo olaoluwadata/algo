@@ -55,7 +55,7 @@ jobs:
       - name: Build installer with Inno Setup
         run: |
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
-          if (!(Test-Path "installer_output\MIT807_Group10_SearchVisualizer_Setup.exe")) {
+          if (!(Test-Path "installer_output\MIT807_Group1_SearchVisualizer_Setup.exe")) {
             Write-Error "Inno Setup build failed: installer not found"
             exit 1
           }
@@ -74,6 +74,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MIT807_SearchVisualizer_Installer
-          path: installer_output/MIT807_Group10_SearchVisualizer_Setup.exe
+          path: installer_output/MIT807_Group1_SearchVisualizer_Setup.exe
           retention-days: 30
 

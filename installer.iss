@@ -1,20 +1,20 @@
 [Setup]
 AppName=MIT807 Search Visualizer
 AppVersion=1.0.0
-AppPublisher=Group 10 MIT 807
+AppPublisher=Group 1 MIT 807
 AppPublisherURL=https://github.com/olaoluwaidowu/algo.git
 AppSupportURL=https://github.com/olaoluwaidowu/algo.git
 AppUpdatesURL=https://github.com/olaoluwaidowu/algo.git
 DefaultDirName={autopf}\MIT807 Search Visualizer
-DefaultGroupName=MIT807 Group10 Search Visualizer
+DefaultGroupName=MIT807 Group1 Search Visualizer
 AllowNoIcons=yes
 OutputDir=installer_output
-OutputBaseFilename=MIT807_Group10_SearchVisualizer_Setup
+OutputBaseFilename=MIT807_Group1_SearchVisualizer_Setup
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
 SetupIconFile=
-UninstallDisplayName=MIT807 Search Visualizer (Group 10)
+UninstallDisplayName=MIT807 Search Visualizer (Group 1)
 PrivilegesRequired=lowest
 
 [Languages]
